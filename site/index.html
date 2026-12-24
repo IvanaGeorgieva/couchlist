@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Couchlist</title>
+<meta name="claude:search" content="A browsable catalogue of the series and films on Netflix, each poster carrying an IMDb rating on a ticket-shaped badge. People search, filter by genre, decade and minimum rating, sort, get a random pick and keep a watchlist. Cobalt header, poster grid, light and dark. Also called a streaming guide or what-to-watch app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2438d8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Couchlist</h1>
+    <label class="region" id="regionBox" hidden><span>Netflix in</span> <select id="region"></select></label>
+    <p id="regionText"></p>
+  </div>
+  <section id="hero" aria-live="polite"></section>
+</header>
+<main>
+  <form id="filters" role="search">
+    <input id="q" type="search" placeholder="Search titles" aria-label="Search titles" autocomplete="off">
+    <div class="seg" role="group" aria-label="Type" id="type">
+      <button type="button" data-v="">All</button><button type="button" data-v="s">Series</button><button type="button" data-v="m">Films</button>
+    </div>
+    <div class="seg" role="group" aria-label="Minimum IMDb rating" id="min">
+      <button type="button" data-v="0">Any rating</button><button type="button" data-v="6">6+</button><button type="button" data-v="7">7+</button><button type="button" data-v="8">8+</button><button type="button" data-v="9">9+</button>
+    </div>
+    <div class="selects">
+      <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+      <select id="decade" aria-label="Decade"><option value="">Any year</option></select>
+      <select id="show" aria-label="Show"><option value="">Everything</option><option value="list">My list</option><option value="unseen">Not seen yet</option><option value="seen">Seen</option></select>
+      <select id="sort" aria-label="Sort by"><option value="pop">Popular first</option><option value="r">Best rated</option><option value="y">Newest</option><option value="added">Just added</option><option value="t">A to Z</option></select>
+    </div>
+  </form>
+  <div class="status"><p id="count" aria-live="polite">Loading titles…</p><button type="button" id="reset" class="link" hidden>Clear filters</button></div>
+  <ul id="grid"></ul>
+  <button type="button" id="more" class="btn" hidden>Show more</button>
+</main>
+<footer>
+  <p id="note"></p>
+  <p>Ratings: information courtesy of IMDb (<a href="https://www.imdb.com">https://www.imdb.com</a>). Used with permission. Availability data by <a href="https://www.justwatch.com">JustWatch</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Not affiliated with Netflix or IMDb.</p>
+</footer>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<script src="app.js"></script>
+</body>
+</html>
